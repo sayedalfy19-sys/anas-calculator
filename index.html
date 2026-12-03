@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator - Eng. Anas El-Alfy</title>
+  <style>
+    :root {
+      --bg-dark: #0b101b;
+      --card-bg: #131b2e;
+      --gold: #e6b85c;
+      --gold-soft: rgba(230, 184, 92, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --op-bg: #1e293b;
+      --op-hover: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at top, rgba(230, 184, 92, 0.14), transparent 55%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(230, 184, 92, 0.035) 0px,
+          rgba(230, 184, 92, 0.035) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 184, 92, 0.035) 0px,
+          rgba(230, 184, 92, 0.035) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+    }
+
+    .calc-frame {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 20px;
+      position: relative;
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 0 6px rgba(230, 184, 92, 0.08),
+        inset 0 0 24px rgba(230, 184, 92, 0.08);
+    }
+
+    .ornament-top {
+      text-align: center;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .brand-header {
+      text-align: center;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(230, 184, 92, 0.14), rgba(37, 99, 235, 0.1));
+      border: 1px solid var(--gold-soft);
+    }
+
+    .brand-header .title {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .brand-header .engineer-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .screen {
+      background: #090d16;
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      min-height: 98px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .expression {
+      font-size: 15px;
+      color: var(--muted);
+      text-align: right;
+      min-height: 22px;
+      word-break: break-all;
+    }
+
+    .result {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .result.roast {
+      font-size: 26px;
+      color: #fbbf24;
+      text-align: center;
+      direction: rtl;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 56px;
+      border: 1px solid rgba(230, 184, 92, 0.18);
+      border-radius: 15px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      background: #1b253b;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: #24324f;
+      border-color: var(--gold);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-op {
+      background: var(--op-bg);
+      color: var(--gold);
+    }
+
+    .btn-op:hover {
+      background: var(--op-hover);
+    }
+
+    .btn-clear {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-clear:hover {
+      background: rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-equal {
+      background: linear-gradient(135deg, #d97706, var(--gold));
+      color: #0b101b;
+      grid-column: span 2;
+    }
+
+    .btn-equal:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    .ornament-footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(230, 184, 92, 0.25);
+      padding-top: 10px;
+    }
+
+    .ornament-footer span {
+      color: var(--gold);
